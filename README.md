@@ -32,17 +32,18 @@ A complete implementation of JSON Web Token (JWT)-based authentication and autho
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/your-username/spring-jwt-auth.git
+   git clone https://github.com/sammoww/spring-jwt-auth.git
    cd spring-jwt-auth
    ```
 
-2. **Configure the Application Properties:**
-   Update the `src/main/resources/application.properties` file with your database and secret key configurations.
-   ```properties
-   spring.datasource.url=jdbc:postgresql://localhost:5432/your_db
-   spring.datasource.username=your_username
-   spring.datasource.password=your_password
-   jwt.secret=your_secret_key
+2. **Set Environment Variables:**
+   Credentials are read from environment variables (see `src/main/resources/application.yml`), so no secrets live in the repo.
+   ```bash
+   export DB_HOST=localhost
+   export DB_NAME=mydb
+   export DB_USERNAME=postgres
+   export DB_PASSWORD=your_password
+   export JWT_SECRET=$(openssl rand -base64 32)
    ```
 
 3. **Build and Run the Application:**
